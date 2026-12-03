@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aura Battle - Controller Mobile</title>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <div class="mobile-container">
+    <h1 class="mobile-title">⚡ AURA CONTROLLER ⚡</h1>
+
+    <div id="status" class="status-box">Stato: Connessione al server...</div>
+
+    <div id="targetDisplay" class="target-box">🎯 OBIETTIVO: IN ATTESA...</div>
+
+    <button id="startBtn" type="button" class="btn-activate">
+      ATTIVA SENSORI MOTION
+    </button>
+
+    <div id="sensorAlert" class="sensor-alert" style="display:none;"></div>
+
+    <div class="telemetry-box">
+      <div id="gestureLive" class="gesture-live">GESTO: RIPOSO</div>
+      <div id="accelLive" class="accel-live">X: 0.00 | Y: 0.00 | Z: 0.00</div>
+    </div>
+
+    <p class="hint-text">
+      Impugna lo smartphone nella <b>MANO DESTRA</b>.<br>
+      In <b>1 vs 1</b>: Player 1 a sinistra, Player 2 a destra.
+    </p>
+  </div>
+
+  <script src="js/MobileController.js"></script>
+</body>
+</html>

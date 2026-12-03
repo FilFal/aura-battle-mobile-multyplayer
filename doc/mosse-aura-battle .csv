@@ -1,0 +1,9 @@
+Mossa,Descrizione Gesto,Rilevamento Inerziale Sensore,Effetto Visivo a Schermo
+Six-Seven (67),"Guardare fisso, scandire ""Six-Seven"" muovendo il telefono in alto/basso a ritmo.","Oscillazione dell'asse Y (∣Y∣>5.0, 12<mag<18).","Numeri ""67"" giganti fluttuanti su tutto lo schermo con bande rosse a taglio."
+Mewing,Indice alla bocca e scivolamento lungo la mascella mantenendo il telefono in verticale.,"Asse Y dominante in verticale (Y>6.0, ∣X∣<2.5).",Velatura glaciale Ciano a schermo intero con righe di taglio nere stile Manga.
+Siuuu,Esultanza iconica di Cristiano Ronaldo con scatto e salto verso l'alto.,Picco di accelerazione totale o su asse Z (mag>18.0 o Z>6.5).,Esplosione di 12 saette dorate a raggio da centro canvas verso i bordi + Screen Shake.
+Aura Walk,Camminata lenta e cadenzata da passerella per mostrare sicurezza.,Oscillazione a bassa frequenza (10.5≤mag≤14.0).,Linee d'impatto trasversali traslucide che scorrono verticalmente.
+Double Biceps,Flessione dei bicipiti da culturismo con braccio piegato a 90∘.,"Telefono ruotato di lato/orizzontale (∣X∣>5.5, ∣Y∣<4.0).",Cornice di fuoco rosso scuro ad alto spessore che racchiude l'intero schermo.
+Floor Move / Emote,Balletto rapido preso da Fortnite con variazione di inclinazione.,"Variazione rapida su asse Z e X (∣Z∣>4.5, ∣X∣>3.0).",Griglia poligonale rosa neon rotante al centro dello schermo.
+Il Mezzo Sorriso,Ghigno leggero e sprezzante mantenendo lo smartphone inclinato.,Inclinazione laterale media (2.5≤∣X∣≤5.5).,Raggi saettanti leggeri ed effetti particellari gialli ad angolo.
+Calmo nel caos,Estrema immobilità e silenzio improvviso mantenendo lo smartphone fermo.,"Assenza di accelerazione dinamica (mag≈9.8±1.6, ∣X∣<1.8).",Campo di Stasi Viola espansivo circolare a schermo intero.

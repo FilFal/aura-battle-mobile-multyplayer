@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Battle - Persona 5 3D Edition</title>
+
+  <!-- Librerie -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Font Persona 5 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+  <!-- Foglio di stile PC -->
+  <link rel="stylesheet" href="css/pc.css">
+</head>
+<body>
+  <!-- Controlli Superiori Sinistra -->
+  <div class="top-left-controls">
+    <button class="btn-p5" onclick="toggleModal('instructionsModal', true)">❓ ISTRUZIONI</button>
+    <button class="btn-p5 btn-scan" onclick="gameApp.scanForMobiles()">🔍 CERCA SMARTPHONE</button>
+    <button class="btn-p5 btn-bgm" onclick="gameApp.refreshBgmTracks(); toggleModal('bgmModal', true)">🎵 MUSICA BGM</button>
+    <div id="pcStatusBadge" class="conn-badge">PC: CONNESSIONE...</div>
+  </div>
+
+  <!-- Selettore Multi-Webcam Destra -->
+  <div id="cameraWrapper" class="camera-selector-wrapper">
+    <label for="cameraSelect">📷 WEBCAM:</label>
+    <select id="cameraSelect" class="camera-select" onchange="gameApp.webcam.switchCamera(this.value)"></select>
+  </div>
+
+  <h1 class="game-title">⚡ AURA BATTLE ⚡</h1>
+
+  <!-- Area di Gioco Centrale -->
+  <div class="stage-wrapper">
+    <div id="canvas-container"></div>
+    <div id="three-container"></div>
+
+    <!-- Pannello Iniziale: Attesa Smartphone + Single Player + Sfida 1 vs 1 -->
+    <div id="startOverlayPanel" class="start-overlay-panel">
+      <div class="p5-dialog-box">
+        <h2>PRONTO ALLA BATTAGLIA?</h2>
+
+        <div id="waitMobileMsg" class="wait-msg">
+          ⏳ IN ATTESA DELLO SMARTPHONE...<br>
+          <span style="font-size:1rem; color:#CCC;">Premi "CERCA SMARTPHONE" in alto a sinistra</span>
+        </div>
+
+        <!-- Sezione Single Player (1+ smartphone) -->
+        <div id="nicknameFormGroup" class="nickname-group">
+          <label for="nicknameInput">MODALITÀ SINGOLA — INSERISCI NICKNAME:</label>
+          <input
+            type="text"
+            id="nicknameInput"
+            class="p5-input"
+            maxlength="16"
+            placeholder="JOKER"
+            onkeydown="if(event.key === 'Enter') gameApp.startGame()"
+          >
+          <button class="btn-start-game" onclick="gameApp.startGame()">⚡ INIZIA PARTITA (30s) ⚡</button>
+        </div>
+
+        <!-- Sezione Sfida 1 vs 1 (visibile se >= 2 smartphone o cliccabile con avviso) -->
+        <div id="versusBoxGroup" class="versus-setup-box">
+          <div id="versusStatusText" class="versus-status">⚔️ SFIDA 1 vs 1: COLLEGA 2 SMARTPHONE</div>
+          <button id="btnStartVersus" class="btn-versus-game" onclick="gameApp.startVersusGame()">
+            ⚔️ SFIDA 1 CONTRO 1 (P1 vs P2)
+          </button>
+        </div>
+
+        <div id="activeBgmLabel" class="active-bgm-tag">🎵 BGM: CARICAMENTO...</div>
+      </div>
+    </div>
+
+    <!-- Pulsanti Schermata Finale Single Player -->
+    <div id="gameOverActions" class="gameover-actions">
+      <button class="btn-p5 btn-bgm" onclick="gameApp.openFullLeaderboardModal()">🏆 CLASSIFICA TOTALE</button>
+      <button class="btn-p5" onclick="gameApp.returnToStart()">🔄 NUOVA PARTITA</button>
+    </div>
+
+    <!-- Pulsanti Schermata Finale Sfida 1 vs 1 -->
+    <div id="versusOverActions" class="gameover-actions">
+      <button class="btn-p5 btn-versus-rematch" onclick="gameApp.startVersusGame()">⚔️ RIVINCITA 1 vs 1</button>
+      <button class="btn-p5" onclick="gameApp.returnToStart()">🏠 MENU PRINCIPALE</button>
+    </div>
+  </div>
+
+  <!-- Modal 1: Selezione Musica di Background (da public/audio/bgm/) -->
+  <div id="bgmModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🎵 SELEZIONA MUSICA BGM</h2>
+        <button class="close-btn" onclick="toggleModal('bgmModal', false)">CHIUDI [X]</button>
+      </div>
+      <div class="modal-body-scroll">
+        <p style="margin-top:0; color:#CCC;">Brani <code>.mp3</code> rilevati nella cartella <code>public/audio/bgm/</code>:</p>
+        <ul id="bgmTrackList" class="bgm-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Classifica Totale Scorrevole Centrata sul Player -->
+  <div id="leaderboardModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏆 CLASSIFICA GLOBALE</h2>
+        <button class="close-btn" onclick="toggleModal('leaderboardModal', false)">CHIUDI [X]</button>
+      </div>
+      <div class="modal-body-scroll" style="max-height: 55vh;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>POS</th>
+              <th>NICKNAME</th>
+              <th>PUNTEGGIO</th>
+              <th>DATA</th>
+            </tr>
+          </thead>
+          <tbody id="fullLeaderboardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Risultato Ricerca Dispositivi -->
+  <div id="scanModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🔍 RICERCA CONTROLLER MOBILE</h2>
+        <button class="close-btn" onclick="toggleModal('scanModal', false)">CHIUDI [X]</button>
+      </div>
+      <div id="scanResultBody" class="modal-body-scroll" style="font-size: 1.2rem; line-height: 1.5;">
+        Scansione in corso...
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Istruzioni di Gioco + Sistema Punteggi, Combo e 1vs1 -->
+  <div id="instructionsModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>COME GIOCARE AD AURA BATTLE</h2>
+        <button class="close-btn" onclick="toggleModal('instructionsModal', false)">CHIUDI [X]</button>
+      </div>
+      <div class="modal-body-scroll">
+        <p style="color:#FFE600; margin-top:0;">
+          ⚡ <b>SISTEMA COMBO (2,5s):</b> Completa le mosse richieste entro <b>2,5 secondi</b> dalla loro comparsa per scalare il moltiplicatore: <b>x1 &rarr; x2 &rarr; x3 &rarr; x5 &rarr; x8 &rarr; x10 (MAX)</b>!
+        </p>
+        <p style="color:#00E5FF; margin-top:0;">
+          ⚔️ <b>SFIDA 1 CONTRO 1:</b> Collega 2 smartphone (1° = Player 1 a sinistra, 2° = Player 2 a destra). Il primo che completa la mossa prende i punti e <b>azzera l'eventuale combo dell'avversario</b>!
+        </p>
+        <ul>
+          <li><b>Siuuu [150 PT]:</b> Piccolo salto in aria e atterraggio allargando le braccia verso il basso.</li>
+          <li><b>Calmo nel caos [150 PT]:</b> Resta COMPLETAMENTE IMMOBILE per 1.5 secondi.</li>
+          <li><b>Six-Seven (67) [130 PT]:</b> Cellulare orizzontale (palmo in su), muovi le mani su e giù come il piatto di una bilancia.</li>
+          <li><b>Floor Move / Emote [130 PT]:</b> Ruota o inclina rapidamente lo smartphone di lato.</li>
+          <li><b>Aura Walk [115 PT]:</b> Cammina a passo lento mantenendo un'oscillazione minima.</li>
+          <li><b>Mewing [100 PT]:</b> Tieni lo smartphone in verticale e immobile vicino alla mascella.</li>
+          <li><b>Double Biceps [100 PT]:</b> Fletti il braccio e tieni lo smartphone fermo in orizzontale.</li>
+          <li><b>Il Mezzo Sorriso [100 PT]:</b> Mantieni lo smartphone leggermente inclinato di lato (30°-45°).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classi Modulari JS -->
+  <script src="js/AudioManager.js"></script>
+  <script src="js/WebcamManager.js"></script>
+  <script src="js/ThreeEffectsEngine.js"></script>
+  <script src="js/GameEngine.js"></script>
+</body>
+</html>

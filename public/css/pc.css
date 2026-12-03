@@ -1,0 +1,452 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  background-image: radial-gradient(circle at center, #180406 0%, #050505 80%);
+  color: #ffffff;
+  font-family: 'Bebas Neue', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+h1.game-title {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 2.5rem;
+  color: #E60012;
+  text-shadow: 4px 4px 0px #000, -2px -2px 0px #fff;
+  margin: 4px 0 10px 0;
+  transform: rotate(-2deg);
+  position: relative;
+  z-index: 20;
+}
+
+/* Stage Centrale Webcam + Three.js */
+.stage-wrapper {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#canvas-container {
+  border: 5px solid #E60012;
+  box-shadow: 12px 12px 0px #000, -4px -4px 0px #fff;
+  position: relative;
+  z-index: 1;
+  width: 640px;
+  height: 480px;
+}
+
+#three-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 860px;
+  height: 640px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Barra controlli superiori */
+.top-left-controls {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-p5 {
+  background: #E60012;
+  color: #FFF;
+  border: 2px solid #FFF;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  padding: 5px 13px;
+  cursor: pointer;
+  transform: skewX(-10deg);
+  box-shadow: 4px 4px 0px #000;
+  transition: transform 0.1s, background 0.15s;
+  letter-spacing: 0.6px;
+}
+
+.btn-p5:hover {
+  transform: skewX(-10deg) scale(1.05);
+  background: #FFE600;
+  color: #000;
+}
+
+.btn-scan {
+  background: #101010;
+  color: #00E5FF;
+  border-color: #00E5FF;
+  box-shadow: 4px 4px 0px #E60012;
+}
+
+.btn-scan:hover {
+  background: #00E5FF;
+  color: #000;
+}
+
+.btn-bgm {
+  background: #101010;
+  color: #FFE600;
+  border-color: #FFE600;
+  box-shadow: 4px 4px 0px #000;
+}
+
+.btn-bgm:hover {
+  background: #FFE600;
+  color: #000;
+}
+
+.conn-badge {
+  background: #101010;
+  border: 2px solid #555;
+  color: #AAA;
+  padding: 5px 11px;
+  font-size: 1rem;
+  transform: skewX(-10deg);
+  box-shadow: 3px 3px 0px #000;
+}
+
+.conn-badge.connected {
+  border-color: #00E5FF;
+  color: #00E5FF;
+}
+
+/* Selettore Multi-Webcam */
+.camera-selector-wrapper {
+  display: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 30;
+  background: #101010;
+  border: 2px solid #FFE600;
+  padding: 4px 10px;
+  transform: skewX(-10deg);
+  box-shadow: 4px 4px 0px #E60012;
+  align-items: center;
+  gap: 8px;
+}
+
+.camera-selector-wrapper label {
+  font-size: 1.05rem;
+  color: #FFE600;
+}
+
+.camera-select {
+  background: #050505;
+  color: #FFF;
+  border: 1px solid #FFF;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  padding: 3px 8px;
+  cursor: pointer;
+  outline: none;
+  max-width: 200px;
+}
+
+/* Overlay Schermata Iniziale (Single Player + Sfida 1 vs 1) */
+.start-overlay-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: rgba(5, 5, 5, 0.84);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.p5-dialog-box {
+  background: #101010;
+  border: 4px solid #E60012;
+  box-shadow: 10px 10px 0px #000, -3px -3px 0px #FFE600;
+  padding: 18px 26px;
+  width: 92%;
+  max-width: 460px;
+  text-align: center;
+  transform: rotate(-1.2deg);
+}
+
+.p5-dialog-box h2 {
+  font-family: 'Permanent Marker', cursive;
+  color: #FFE600;
+  margin: 0 0 8px 0;
+  font-size: 1.7rem;
+  text-shadow: 2px 2px 0px #E60012;
+}
+
+.wait-msg {
+  font-size: 1.25rem;
+  color: #00E5FF;
+  margin: 10px 0;
+}
+
+.nickname-group {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.nickname-group label {
+  font-size: 1.15rem;
+  color: #FFF;
+  letter-spacing: 1px;
+}
+
+.p5-input {
+  background: #000;
+  border: 3px solid #FFE600;
+  color: #FFE600;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.35rem;
+  text-align: center;
+  padding: 6px 10px;
+  text-transform: uppercase;
+  outline: none;
+  user-select: text;
+  transform: skewX(-6deg);
+}
+
+.p5-input:focus {
+  border-color: #00E5FF;
+  color: #00E5FF;
+}
+
+.btn-start-game {
+  background: #E60012;
+  color: #FFF;
+  border: 3px solid #FFF;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.3rem;
+  padding: 8px 20px;
+  cursor: pointer;
+  transform: skewX(-8deg);
+  box-shadow: 5px 5px 0px #000;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.btn-start-game:hover {
+  background: #FFE600;
+  color: #000;
+  transform: skewX(-8deg) scale(1.04);
+}
+
+/* Sezione Sfida 1 vs 1 nella schermata iniziale */
+.versus-setup-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed #444;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.versus-status {
+  font-size: 1.05rem;
+  color: #AAA;
+  letter-spacing: 0.5px;
+}
+
+.versus-status.ready {
+  color: #00E5FF;
+}
+
+.btn-versus-game {
+  background: #00E5FF;
+  color: #000;
+  border: 3px solid #FFF;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.25rem;
+  padding: 8px 18px;
+  cursor: pointer;
+  transform: skewX(-8deg);
+  box-shadow: 5px 5px 0px #E60012;
+  transition: transform 0.12s, background 0.15s, opacity 0.2s;
+}
+
+.btn-versus-game:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: 3px 3px 0px #000;
+}
+
+.btn-versus-game:not(:disabled):hover {
+  background: #FFE600;
+  color: #000;
+  transform: skewX(-8deg) scale(1.04);
+}
+
+.btn-versus-rematch {
+  background: #00E5FF;
+  color: #000;
+  border-color: #FFF;
+}
+
+.active-bgm-tag {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #BBB;
+}
+
+/* Barra Controlli Schermata Game Over */
+.gameover-actions {
+  display: none;
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  gap: 14px;
+}
+
+/* Modals */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  background: #101010;
+  border: 4px solid #E60012;
+  padding: 24px;
+  width: 92%;
+  max-width: 620px;
+  color: #FFF;
+  transform: rotate(-1deg);
+  box-shadow: 10px 10px 0px #E60012;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-header h2 {
+  font-family: 'Permanent Marker', cursive;
+  color: #FFE600;
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.close-btn {
+  background: #E60012;
+  color: #FFF;
+  border: 2px solid #FFF;
+  padding: 5px 14px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background: #FFE600;
+  color: #000;
+}
+
+.modal-body-scroll {
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.bgm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bgm-item {
+  background: #1A1A1A;
+  border: 2px solid #444;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.15s;
+}
+
+.bgm-item:hover {
+  border-color: #FFE600;
+  background: #252525;
+}
+
+.bgm-item.selected {
+  border-color: #00E5FF;
+  background: #082429;
+  color: #00E5FF;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.2rem;
+}
+
+.leaderboard-table th {
+  background: #E60012;
+  color: #FFF;
+  padding: 8px 10px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+.leaderboard-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #2A2A2A;
+}
+
+.leaderboard-table tr.current-player-row {
+  background: #FFE600;
+  color: #000;
+  font-weight: bold;
+  outline: 3px solid #E60012;
+}
+
+.url-box {
+  background: #000;
+  border: 2px dashed #FFE600;
+  color: #00E5FF;
+  padding: 10px;
+  font-size: 1.3rem;
+  margin: 12px 0;
+  text-align: center;
+  user-select: text;
+}
