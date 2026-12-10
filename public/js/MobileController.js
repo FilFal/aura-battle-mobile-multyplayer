@@ -245,7 +245,7 @@ class MobileController {
         scores['Six-Seven (67)'] = 0.90;
       }
       if (Math.abs(z) > 4.0 && Math.abs(x) > 2.8 && !scores['Six-Seven (67)']) {
-        scores['Floor Move / Emote'] = 0.80;
+        scores['Floor Move'] = 0.80;
       }
       if (mag >= 10.2 && mag <= 14.5 && variance >= 1.2 && variance <= 3.8 && Math.abs(z) < 4.5) {
         scores['Aura Walk'] = 0.75;

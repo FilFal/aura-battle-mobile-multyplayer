@@ -49,7 +49,7 @@ class ThreeEffectsEngine {
     targetDict['Mewing'] = this._buildMewing();
     targetDict['Aura Walk'] = this._buildAuraWalk();
     targetDict['Double Biceps'] = this._buildDoubleBiceps();
-    targetDict['Floor Move / Emote'] = this._buildFloorMove();
+    targetDict['Floor Move'] = this._buildFloorMove();
     targetDict['Il Mezzo Sorriso'] = this._buildMezzoSorriso();
     targetDict['Calmo nel caos'] = this._buildCalmoNelCaos();
 
@@ -431,7 +431,7 @@ class ThreeEffectsEngine {
         e.rotation.y += 0.08;
         if (e.position.y > 9) e.position.y = -9;
       });
-    } else if (activeGesture === 'Floor Move / Emote') {
+    } else if (activeGesture === 'Floor Move') {
       g.userData.grid.rotation.z += 0.025;
       g.userData.icoLeft.rotation.x += 0.05;
       g.userData.icoLeft.rotation.y += 0.06;

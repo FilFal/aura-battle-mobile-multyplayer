@@ -18,7 +18,7 @@ class GameEngine {
       'Siuuu':              { basePoints: 150, tier: 'ALTA' },
       'Calmo nel caos':     { basePoints: 150, tier: 'ALTA' },
       'Six-Seven (67)':     { basePoints: 130, tier: 'MEDIA-ALTA' },
-      'Floor Move / Emote': { basePoints: 130, tier: 'MEDIA-ALTA' },
+      'Floor Move': { basePoints: 130, tier: 'MEDIA-ALTA' },
       'Aura Walk':          { basePoints: 115, tier: 'MEDIA' },
       'Mewing':             { basePoints: 100, tier: 'BASE' },
       'Double Biceps':      { basePoints: 100, tier: 'BASE' },
@@ -663,10 +663,10 @@ class GameEngine {
     text(`PLAYER: ${this.playerNickname}`, 15, 18);
     fill(255);
     textSize(20);
-    text(`TIME: ${this.gameTimer}s | SCORE: ${this.score}`, 15, 41);
+    text(`${this.gameTimer}s | SCORE: ${this.score}`, 15, 41);
     fill(0, 229, 255);
     textSize(18);
-    text(`GESTO: ${this.phoneDataP1.gesture}`, 15, 64);
+    text(`${this.phoneDataP1.gesture}`, 15, 64);
     pop();
 
     if (this.currentMultiplier >= 2) {
@@ -724,10 +724,10 @@ class GameEngine {
     } else {
       fill('#FFE600');
       textSize(20);
-      text(`⏱️ ${this.gameTimer}s  •  TARGET: ${this.targetPose.toUpperCase()}`, 0, -9);
+      text(`⏱️ ${this.gameTimer}s  •  ${this.targetPose.toUpperCase()}`, 0, -9);
       fill(255);
       textSize(14);
-      text(`VALORE BASE: ${currentPoseInfo.basePoints} PT`, 0, 12);
+      text(`${currentPoseInfo.basePoints} PT`, 0, 12);
     }
     pop();
 
@@ -746,10 +746,10 @@ class GameEngine {
     text('◀ PLAYER 1', 14, 17);
     fill(255);
     textSize(22);
-    text(`SCORE: ${this.p1State.score}`, 14, 39);
+    text(`${this.p1State.score}`, 14, 39);
     fill('#FF8A8A');
     textSize(15);
-    text(`GESTO: ${this.phoneDataP1.gesture}`, 14, 59);
+    text(`${this.phoneDataP1.gesture}`, 14, 59);
     pop();
 
     // Badge Combo P1 (accanto al riquadro P1)
@@ -773,10 +773,10 @@ class GameEngine {
     text('PLAYER 2 ▶', 196, 17);
     fill(255);
     textSize(22);
-    text(`SCORE: ${this.p2State.score}`, 196, 39);
+    text(`${this.p2State.score}`, 196, 39);
     fill('#99F3FF');
     textSize(15);
-    text(`GESTO: ${this.phoneDataP2.gesture}`, 196, 59);
+    text(`${this.phoneDataP2.gesture}`, 196, 59);
     pop();
 
     // Badge Combo P2 (accanto al riquadro P2)
